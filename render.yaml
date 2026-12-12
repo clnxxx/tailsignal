@@ -1,0 +1,24 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# Deploy: Render dashboard → New → Web Service → connect this repo.
+# Render reads this file; you only paste COINGECKO_API_KEY when prompted.
+services:
+  - type: web
+    name: tailsignal
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: node dist/server.js
+    healthCheckPath: /api/health
+    envVars:
+      # Paste your CoinGecko key in the Render dashboard (never commit it).
+      # Leave unset to run the public demo in labelled fixture mode.
+      - key: COINGECKO_API_KEY
+        sync: false
+      - key: COINGECKO_PLAN
+        value: analyst
+      # Public-hosting guardrails (see README): per-IP limit on expensive
+      # /api/* endpoints and a global daily cap. 0 disables either.
+      - key: TAILSIGNAL_RATE_PER_IP
+        value: "30"
+      - key: TAILSIGNAL_DAILY_CAP
+        value: "5000"
