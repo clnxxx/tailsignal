@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TailSignal — every number ships with a receipt</title>
+  <meta name="description" content="An AI agent that investigates long-tail Solana tokens and watches wallets. Every figure carries a verifiable receipt; one click re-checks them all against the live source." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M7 3h18v26l-3-2.2L19 29l-3-2.2L13 29l-3-2.2L7 29z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M11 10h10M11 15h10M11 20h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>TailSignal</span>
+    </div>
+    <div class="topbar-right">
+      <span id="modeBadge" class="mode-badge">…</span>
+      <a href="#how">How verification works</a>
+    </div>
+  </header>
+
+  <div id="fixtureBanner" class="fixture-banner" hidden>
+    Fixture mode — no CoinGecko key configured, so the agent runs on clearly-labelled demo data with the exact API shapes.
+    Add <code>COINGECKO_API_KEY</code> to <code>.env</code> and restart for live data. Receipts and verification work identically in both modes.
+  </div>
+
+  <section class="hero">
+    <h1>Every number ships<br />with a <span class="accent">receipt</span>.</h1>
+    <p>
+      TailSignal is an agent that investigates long-tail Solana tokens and watches wallets.
+      Most agents ask you to trust their numbers. TailSignal attaches a machine-verifiable receipt to
+      <strong>every figure</strong> — source endpoint, field, timestamp, raw value — and one click re-checks them all.
+    </p>
+    <div class="hero-chips">
+      <span class="chip">CoinGecko onchain data</span>
+      <span class="chip">Solana RPC holdings</span>
+      <span class="chip">Unsigned Jupiter exits</span>
+      <span class="chip">Never signs. Never broadcasts.</span>
+    </div>
+  </section>
+
+  <main class="layout">
+    <section class="panel controls" aria-label="Run the agent">
+      <div class="tabs" role="tablist">
+        <button id="tabToken" class="tab active" role="tab">Token investigation</button>
+        <button id="tabWallet" class="tab" role="tab">Wallet watch</button>
+      </div>
+
+      <div id="tokenForm">
+        <label for="tokenInput">Solana token address or ticker</label>
+        <input id="tokenInput" type="text" spellcheck="false" placeholder="Paste a mint address, e.g. DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" />
+        <button id="runToken" class="primary">Investigate with receipts</button>
+        <p class="hint">The agent gathers market, liquidity, security, holders, history and comparables — then scores risk from receipted inputs only.</p>
+      </div>
+
+      <div id="walletForm" hidden>
+        <label for="walletInput">Solana wallet address</label>
+        <input id="walletInput" type="text" spellcheck="false" placeholder="Paste a wallet address (read-only)" />
+        <button id="runWallet" class="primary">Watch this wallet</button>
+        <p class="hint">Holdings are read from Solana RPC, valued with CoinGecko, deep-dived for long-tail risk. Flagged positions get an unsigned Jupiter exit you sign yourself.</p>
+      </div>
+
+      <div class="trace-wrap">
+        <h2>Agent trace</h2>
+        <ol id="trace" class="trace">
+          <li class="trace-empty">Run an investigation to watch the agent work.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="panel results" aria-label="Results">
+      <div id="resultsEmpty" class="results-empty">
+        <svg viewBox="0 0 32 32" class="empty-logo" aria-hidden="true">
+          <path d="M7 3h18v26l-3-2.2L19 29l-3-2.2L13 29l-3-2.2L7 29z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M11 10h10M11 15h10M11 20h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <p>Results land here — verdict first, then the evidence.<br />Click any <span class="badge-demo">⧉ R1</span> badge to inspect its receipt.</p>
+      </div>
+      <div id="resultsBody" hidden></div>
+    </section>
+  </main>
+
+  <section id="how" class="how">
+    <h2>How verification works</h2>
+    <div class="how-grid">
+      <div class="how-card">
+        <h3>1 · Receipts, not vibes</h3>
+        <p>Every figure is a receipt object: value, provider, exact endpoint, field path, fetched-at timestamp, raw excerpt, and a tolerance. Derived figures (position value, risk score) record their formula and input receipts.</p>
+      </div>
+      <div class="how-card">
+        <h3>2 · One-click re-check</h3>
+        <p>Verify re-fetches each source with cache bypassed, re-extracts the same field, recomputes derived values from fresh inputs, and reports pass / drift / fail per receipt. Market movement shows up as drift — fabrication would show up as fail.</p>
+      </div>
+      <div class="how-card">
+        <h3>3 · Agent that can't hallucinate numbers</h3>
+        <p>Synthesis is rule-based over receipted values. No language model invents a price, a holder share, or a score. If a source is unavailable, the agent says so instead of filling the gap.</p>
+      </div>
+      <div class="how-card">
+        <h3>4 · Exit without custody</h3>
+        <p>For flagged wallet positions, TailSignal asks Jupiter for an unsigned swap transaction to USDC. You review the quote receipts and sign in your own wallet. TailSignal holds no keys and never broadcasts.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">CoinGecko</a></span>
+    <span class="dot">·</span>
+    <span>Built for Long Tail: AI Agents with CoinGecko Data (Superteam × CoinGecko)</span>
+    <span class="dot">·</span>
+    <span>Not financial advice. Verify before you trust — that's the point.</span>
+  </footer>
+
+  <aside id="drawer" class="drawer" hidden aria-label="Receipt detail">
+    <button id="drawerClose" class="drawer-close" aria-label="Close receipt">×</button>
+    <div id="drawerBody"></div>
+  </aside>
+  <div id="scrim" class="scrim" hidden></div>
+
+  <div id="exitModal" class="modal" hidden role="dialog" aria-label="Unsigned exit">
+    <div class="modal-card">
+      <button id="exitClose" class="drawer-close" aria-label="Close exit">×</button>
+      <div id="exitBody"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
